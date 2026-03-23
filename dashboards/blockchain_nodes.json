@@ -1,0 +1,69 @@
+{
+  "dashboard": {
+    "title": "Blockchain Node Health Dashboard",
+    "description": "SRE monitoring dashboard for blockchain validator infrastructure",
+    "tags": ["blockchain", "sre", "infrastructure"],
+    "panels": [
+      {
+        "title": "Node Health Overview",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "blockchain_node_healthy",
+            "legendFormat": "{{node_name}}"
+          }
+        ]
+      },
+      {
+        "title": "Block Height",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "blockchain_node_block_height",
+            "legendFormat": "{{node_name}} - {{node_type}}"
+          }
+        ]
+      },
+      {
+        "title": "Block Lag",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "blockchain_node_network_block_height - blockchain_node_block_height",
+            "legendFormat": "{{node_name}} lag"
+          }
+        ]
+      },
+      {
+        "title": "Peer Count",
+        "type": "gauge",
+        "targets": [
+          {
+            "expr": "blockchain_node_peer_count",
+            "legendFormat": "{{node_name}}"
+          }
+        ]
+      },
+      {
+        "title": "Memory Usage %",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "blockchain_node_memory_percent",
+            "legendFormat": "{{node_name}}"
+          }
+        ]
+      },
+      {
+        "title": "Active Incidents",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "blockchain_active_incidents_total",
+            "legendFormat": "Active Incidents"
+          }
+        ]
+      }
+    ]
+  }
+}
